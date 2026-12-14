@@ -58,7 +58,9 @@ class AdminPagination extends SwatPagination
         }
 
         foreach ($vars as $name => $value) {
-            $link .= $name . '=' . urlencode($value) . '&';
+            // The link is a sprintf() format for the page number, so escape percent
+            // signs (URL-encoding).
+            $link .= $name . '=' . str_replace('%', '%%', urlencode($value)) . '&';
         }
 
         $link .= urlencode($this->id) . '=%s';
