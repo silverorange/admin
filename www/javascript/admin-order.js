@@ -8,12 +8,22 @@
  */
 function AdminOrder(radio_button_id, change_order) {
   this.radio_button = document.getElementById(radio_button_id);
-  if (change_order instanceof SwatChangeOrder)
-    change_order.orderChangeEvent.subscribe(
-      this.orderChangeHandler,
-      this,
-      true
-    );
+  if (change_order instanceof SwatChangeOrder) {
+    if (change_order.orderChangeEvent) {
+      // Swat 7
+      change_order.orderChangeEvent.subscribe(
+        this.orderChangeHandler,
+        this,
+        true
+      );
+    } else {
+      // Swat 8 and later
+      change_order.addEventListener(
+        'change-order',
+        this.orderChangeHandler.bind(this)
+      );
+    }
+  }
 }
 
 AdminOrder.prototype.orderChangeHandler = function () {
