@@ -39,7 +39,7 @@
     "php": ">=8.2.0",
     "ext-mbstring": "*",
     "silverorange/site": "^15.3.2 || ^16.1.0",
-    "silverorange/swat": "^7.10.0"
+    "silverorange/swat": "^7.10.0 || ^8.0.0"
   },
   "require-dev": {
     "bacon/bacon-qr-code": "^3.0",
